@@ -1,0 +1,63 @@
+<Window x:Class="AlarmClock.WPF.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:local="clr-namespace:AlarmClock.WPF"
+ Title="Будильник" Height="720" Width="1000" MinHeight="650" MinWidth="850"
+ WindowStartupLocation="CenterScreen" Background="#F2F4FA" FontFamily="Segoe UI">
+ <Grid Margin="28">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="1.05*"/><ColumnDefinition Width="0.95*"/></Grid.ColumnDefinitions>
+  <Border Grid.Column="0" Background="#FFFFFF" CornerRadius="22" Padding="28" Margin="0,0,14,0">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel>
+     <TextBlock Text="ТЕКУЩЕЕ ВРЕМЯ" FontSize="12" FontWeight="Bold" Foreground="#858DA3" />
+     <TextBlock x:Name="ClockText" Text="00:00:00" FontSize="48" FontWeight="Bold" Foreground="#22283A" Margin="0,7,0,0" />
+     <TextBlock x:Name="DateText" FontSize="14" Foreground="#858DA3" Margin="0,0,0,4" />
+    </StackPanel>
+    <Viewbox Grid.Row="1" Stretch="Uniform" MaxWidth="390" MaxHeight="390" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,15">
+     <local:AnalogClockControl x:Name="AnalogClock" Width="360" Height="360" />
+    </Viewbox>
+    <Border Grid.Row="2" Background="#F4F5FB" CornerRadius="12" Padding="14">
+     <StackPanel>
+      <TextBlock Text="СОСТОЯНИЕ" FontSize="10" FontWeight="Bold" Foreground="#858DA3" />
+      <TextBlock x:Name="StatusText" Text="Будильник выключен" FontSize="14" FontWeight="SemiBold" Foreground="#343B55" Margin="0,5,0,0" />
+     </StackPanel>
+    </Border>
+   </Grid>
+  </Border>
+  <Border Grid.Column="1" Background="#FFFFFF" CornerRadius="22" Padding="28" Margin="14,0,0,0">
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+     <TextBlock Text="Настройка будильника" FontSize="25" FontWeight="Bold" Foreground="#22283A" />
+     <TextBlock Text="Укажите время и параметры сигнала" FontSize="13" Foreground="#858DA3" Margin="0,5,0,25" />
+     <TextBlock Text="ВРЕМЯ СРАБАТЫВАНИЯ" FontSize="11" FontWeight="Bold" Foreground="#858DA3" />
+     <StackPanel Orientation="Horizontal" Margin="0,10,0,18">
+      <TextBox x:Name="HourBox" Width="76" MaxLength="2" Text="07" HorizontalContentAlignment="Center" FontSize="25" />
+      <TextBlock Text=":" FontSize="28" FontWeight="Bold" Foreground="#7180F0" Margin="8,0" />
+      <TextBox x:Name="MinuteBox" Width="76" MaxLength="2" Text="00" HorizontalContentAlignment="Center" FontSize="25" />
+      <TextBlock Text="ЧЧ : ММ" FontSize="11" Foreground="#A0A6B6" VerticalAlignment="Center" Margin="14,0,0,0" />
+     </StackPanel>
+     <CheckBox x:Name="EnabledBox" Content="Включить будильник" FontWeight="SemiBold" Margin="0,0,0,12" />
+     <CheckBox x:Name="DailyBox" Content="Повторять ежедневно" IsChecked="True" Margin="0,0,0,24" />
+     <Separator Background="#E9EBF2" Margin="0,0,0,20" />
+     <TextBlock Text="ЗВУКОВОЙ СИГНАЛ" FontSize="11" FontWeight="Bold" Foreground="#858DA3" />
+     <Border Background="#F6F7FB" CornerRadius="12" Padding="12" Margin="0,10,0,8">
+      <DockPanel>
+       <Button Content="Выбрать WAV…" Click="ChooseSound_Click" DockPanel.Dock="Right" Padding="12,8" />
+       <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+        <TextBlock Text="Файл сигнала" FontSize="11" Foreground="#858DA3" />
+        <TextBlock x:Name="SoundText" Text="Системный звук" FontSize="13" FontWeight="SemiBold" Foreground="#343B55" TextTrimming="CharacterEllipsis" />
+       </StackPanel>
+      </DockPanel>
+     </Border>
+     <TextBlock Text="Длительность сигнала (секунды)" FontSize="12" Foreground="#626B82" Margin="0,13,0,7" />
+     <TextBox x:Name="DurationBox" Text="30" Width="100" HorizontalAlignment="Left" />
+     <Separator Background="#E9EBF2" Margin="0,22,0,18" />
+     <CheckBox x:Name="DarkBox" Content="Тёмная тема" Checked="Theme_Changed" Unchecked="Theme_Changed" Margin="0,0,0,22" />
+     <Button Content="Сохранить настройки" Click="Save_Click" />
+     <Button Content="Остановить звук" Click="Stop_Click" Background="#E9ECF7" Foreground="#343B55" Margin="0,10,0,0" />
+    </StackPanel>
+   </ScrollViewer>
+  </Border>
+ </Grid>
+</Window>
