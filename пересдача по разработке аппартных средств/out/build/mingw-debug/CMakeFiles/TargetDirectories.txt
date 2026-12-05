@@ -1,5 +1,0 @@
-C:/Users/sasha/Downloads/WeatherQt/out/build/mingw-debug/CMakeFiles/WeatherQt.dir
-C:/Users/sasha/Downloads/WeatherQt/out/build/mingw-debug/CMakeFiles/edit_cache.dir
-C:/Users/sasha/Downloads/WeatherQt/out/build/mingw-debug/CMakeFiles/rebuild_cache.dir
-C:/Users/sasha/Downloads/WeatherQt/out/build/mingw-debug/CMakeFiles/WeatherQt_autogen_timestamp_deps.dir
-C:/Users/sasha/Downloads/WeatherQt/out/build/mingw-debug/CMakeFiles/WeatherQt_autogen.dir
